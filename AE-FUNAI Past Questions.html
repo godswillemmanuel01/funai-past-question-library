@@ -184,6 +184,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   .hero-feature-mark{width:82px;height:82px}
   .hero-feature-mark img{width:72px;height:72px}
   .hero-feature-copy{margin-top:24px}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem}
+  .hero-stats div span{font-size:.66rem;letter-spacing:.03em}
 }
 
 /* ---------- section scaffolding ---------- */
@@ -513,6 +515,7 @@ function bindShellEvents(){
     navToggle.addEventListener("click", function(){
       var isOpen = $("#headerTools").classList.toggle("open");
       navToggle.setAttribute("aria-expanded",String(isOpen));
+      navToggle.setAttribute("aria-label",isOpen ? "Close menu" : "Open menu");
     });
   }
   var hs = $("#headerSearch");
