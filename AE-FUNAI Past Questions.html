@@ -1,0 +1,1140 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>AE-FUNAI Past Questions</title>
+<meta name="claude:search" content="Past-question and academic-book library for AE-FUNAI's Faculty of Physical Science. Browse by department, exam type and year, search instantly, preview PDFs in-browser, and download. Lecturers manage uploads from a passcode-gated admin dashboard. Green, white and black university branding, phone to desktop.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* ============================================================
+   DESIGN PLAN
+   Layout: deep-green collegiate header/hero over a warm paper
+   body; content organised as a department → exam type → year
+   "card catalog" stepper, with a live search bar that can jump
+   straight to results. Admin area is a quiet two-tab workspace.
+   ============================================================ */
+:root{
+  --bg:#f5f9f6;
+  --surface:#ffffff;
+  --surface-2:#eaf3ee;
+  --ink:#10201a;
+  --ink-soft:#44584d;
+  --ink-faint:#7c8d82;
+  /* fixed brand chrome — header/hero/footer keep their own dark-green
+     identity in both themes, like a printed masthead */
+  --green-900:#0a2f1d;
+  --green-800:#0e3f27;
+  /* theme-aware accents used on the page surface */
+  --accent-solid:#136338;
+  --accent-text:#136338;
+  --chip-bg:#dcefe3;
+  --green-600:#1a7a46;
+  --line:rgba(16,32,26,.13);
+  --danger:#8a2a21;
+  --danger-bg:#fbe9e6;
+  --focus:#1a7a46;
+  --shadow:0 1px 2px rgba(10,30,20,.06),0 8px 24px -12px rgba(10,30,20,.18);
+  --radius-s:8px;
+  --radius-m:14px;
+  --radius-l:22px;
+  --font-display:sans-serif;
+  --font-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0a1510;
+    --surface:#0f1e16;
+    --surface-2:#13281c;
+    --ink:#eef6f0;
+    --ink-soft:#aec0b5;
+    --ink-faint:#7f9488;
+    --accent-solid:#1f9153;
+    --accent-text:#6fe3a3;
+    --chip-bg:#153a26;
+    --green-600:#2fae6c;
+    --line:rgba(238,246,240,.14);
+    --danger:#ff9d8f;
+    --danger-bg:#3a1a16;
+    --focus:#3fc784;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -12px rgba(0,0,0,.5);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0a1510;
+  --surface:#0f1e16;
+  --surface-2:#13281c;
+  --ink:#eef6f0;
+  --ink-soft:#aec0b5;
+  --ink-faint:#7f9488;
+  --accent-solid:#1f9153;
+  --accent-text:#6fe3a3;
+  --chip-bg:#153a26;
+  --green-600:#2fae6c;
+  --line:rgba(238,246,240,.14);
+  --danger:#ff9d8f;
+  --danger-bg:#3a1a16;
+  --focus:#3fc784;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -12px rgba(0,0,0,.5);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:600;line-height:1.15;margin:0;text-wrap:balance;color:var(--ink)}
+p{margin:0}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* ---------- header ---------- */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--green-900)}
+.site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--green-900);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+.header-inner{display:flex;align-items:center;gap:clamp(12px,2vw,24px);padding-block:10px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;flex-shrink:0}
+.brand-badge{
+  background:#fff;
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:var(--shadow);
+  overflow:hidden
+}
+
+.brand-badge img{width:100%;height:100%;object-fit:contain;padding:3px}
+.brand-text{display:flex;flex-direction:column;line-height:1.2}
+.brand-text strong{font-family:var(--font-display);font-size:1.02rem;letter-spacing:.01em}
+.brand-text small{font-size:.68rem;color:rgba(255,255,255,.72);text-transform:uppercase;letter-spacing:.06em}
+.header-tools{display:flex;align-items:center;gap:clamp(10px,1.5vw,20px);margin-left:auto;min-width:0}
+.main-nav{display:flex;gap:2px;white-space:nowrap}
+.main-nav button{background:none;border:0;color:rgba(255,255,255,.82);padding:8px 11px;border-radius:999px;font-size:.88rem;font-weight:500;transition:background .15s,color .15s}
+.main-nav button:hover{background:rgba(255,255,255,.1);color:#fff}
+.main-nav button[aria-current="page"]{background:#fff;color:var(--green-900)}
+.header-search{position:relative;width:clamp(190px,23vw,280px);flex-shrink:1}
+.header-search input{width:100%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:999px;padding:9px 14px 9px 36px;font-size:.88rem}
+.header-search input::placeholder{color:rgba(255,255,255,.6)}
+.header-search input:focus-visible{outline-color:#fff;background:rgba(255,255,255,.18)}
+.header-search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:rgba(255,255,255,.7)}
+.nav-toggle{display:none;background:none;border:0;color:#fff;padding:6px;border-radius:8px}
+.nav-toggle svg{width:24px;height:24px;stroke:currentColor}
+
+@media (max-width:980px){
+  .header-inner{position:relative}
+  .header-tools{position:absolute;top:calc(100% + 8px);left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));display:none;align-items:stretch;flex-direction:column;gap:12px;margin:0;padding:12px;background:var(--green-900);border:1px solid rgba(255,255,255,.14);border-radius:var(--radius-m);box-shadow:var(--shadow)}
+  .header-tools.open{display:flex}
+  .main-nav{flex-direction:column;gap:2px}
+  .main-nav button{text-align:left}
+  .header-search{width:100%;max-width:none}
+  .nav-toggle{display:inline-flex}
+  .brand-text small{display:none}
+}
+
+/* ---------- buttons & chips ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:999px;padding:10px 20px;font-weight:600;font-size:.92rem;border:1px solid transparent;transition:transform .12s,background .15s,border-color .15s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--accent-solid);color:#fff}
+.btn-primary:hover{background:var(--green-600)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{background:var(--surface-2)}
+.btn-light{background:#fff;color:var(--green-900)}
+.btn-light:hover{background:#dcefe3}
+.btn-danger{background:transparent;color:var(--danger);border-color:var(--line)}
+.btn-danger:hover{background:var(--danger-bg)}
+.btn-sm{padding:7px 14px;font-size:.82rem}
+.btn[disabled]{opacity:.55;pointer-events:none}
+.icon-btn{display:inline-flex;align-items:center;gap:6px}
+.icon-btn svg{width:15px;height:15px;stroke:currentColor;flex-shrink:0}
+
+.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:999px;background:var(--surface-2);color:var(--ink-soft);font-size:.76rem;font-weight:600;letter-spacing:.01em;text-transform:uppercase}
+.chip-green{background:var(--chip-bg);color:var(--accent-text)}
+
+/* ---------- hero ---------- */
+.hero{background:linear-gradient(180deg,var(--green-900),var(--green-800));color:#fff;margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3rem)}
+.hero-inner{padding-block:3.2rem 3rem;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);align-items:center;gap:clamp(2rem,6vw,5rem);max-width:1180px}
+.hero-copy{display:flex;flex-direction:column;align-items:flex-start;gap:1.1rem;max-width:680px}
+.hero-eyebrow{font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;color:#a9d9bd;font-weight:600}
+.hero h1{font-size:clamp(1.9rem,4vw,2.7rem);color:#fff}
+.hero p.lede{color:rgba(255,255,255,.82);font-size:1.02rem;max-width:52ch}
+.hero-search{margin-top:.3rem;display:flex;gap:10px;background:#fff;border-radius:999px;padding:6px 6px 6px 18px;box-shadow:var(--shadow);max-width:520px}
+.hero-search input{flex:1;border:0;background:none;font-size:.95rem;color:#10201a;min-width:0}
+.hero-search input:focus-visible{outline:none}
+.hero-search button{flex-shrink:0}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:.2rem}
+.hero-stats{display:flex;gap:1.6rem;margin-top:.6rem;flex-wrap:wrap}
+.hero-stats div strong{display:block;font-family:var(--font-display);font-size:1.4rem;color:#fff}
+.hero-stats div span{font-size:.76rem;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.05em}
+.hero-feature{position:relative;overflow:hidden;min-height:330px;padding:28px;border:1px solid rgba(255,255,255,.18);border-radius:var(--radius-l);background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.04));display:flex;flex-direction:column;justify-content:space-between}
+.hero-feature::after{content:"";position:absolute;width:220px;height:220px;right:-85px;top:-95px;border:1px solid rgba(255,255,255,.12);border-radius:50%;box-shadow:0 0 0 28px rgba(255,255,255,.035),0 0 0 58px rgba(255,255,255,.025)}
+.hero-feature-mark{position:relative;z-index:1;display:grid;place-items:center;width:104px;height:104px;background:#fff;border-radius:50%;box-shadow:0 12px 32px rgba(0,0,0,.2)}
+.hero-feature-mark img{width:90px;height:90px;object-fit:contain;padding:5px}
+.hero-feature-copy{position:relative;z-index:1;margin-top:30px}
+.hero-feature-copy span{display:block;color:#a9d9bd;font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700}
+.hero-feature-copy strong{display:block;max-width:15ch;margin-top:7px;color:#fff;font-family:var(--font-display);font-size:1.65rem;line-height:1.15}
+.hero-departments{position:relative;z-index:1;display:flex;gap:7px;flex-wrap:wrap;margin-top:20px}
+.hero-departments span{padding:5px 10px;border:1px solid rgba(255,255,255,.2);border-radius:999px;color:rgba(255,255,255,.84);font-size:.74rem}
+@media (max-width:760px){
+  .hero-inner{grid-template-columns:1fr;gap:2rem;padding-block:2.5rem}
+  .hero-feature{min-height:250px;padding:22px}
+  .hero-feature-mark{width:82px;height:82px}
+  .hero-feature-mark img{width:72px;height:72px}
+  .hero-feature-copy{margin-top:24px}
+}
+
+/* ---------- section scaffolding ---------- */
+.section{padding-block:2.4rem}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:1.3rem;flex-wrap:wrap}
+.section-head h2{font-size:1.5rem}
+.section-head p{color:var(--ink-soft);font-size:.92rem;margin-top:.2rem}
+.eyebrow{font-size:.74rem;text-transform:uppercase;letter-spacing:.1em;color:var(--accent-text);font-weight:700;margin-bottom:.3rem;display:block}
+
+/* ---------- department grid ---------- */
+.dept-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.dept-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-m);padding:18px;display:flex;flex-direction:column;gap:10px;text-align:left;transition:border-color .15s,transform .15s,box-shadow .15s}
+.dept-card:hover{border-color:var(--green-600);transform:translateY(-2px);box-shadow:var(--shadow)}
+.dept-mono{width:46px;height:46px;border-radius:50%;background:var(--accent-solid);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:600;font-size:.86rem}
+.dept-card h3{font-size:1.02rem}
+.dept-card span.count{font-size:.78rem;color:var(--ink-faint)}
+
+/* ---------- stepper / breadcrumb ---------- */
+.crumbs{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:1.1rem;font-size:.86rem;color:var(--ink-faint)}
+.crumbs button{background:none;border:0;color:var(--accent-text);font-weight:600;padding:3px 2px}
+.crumbs button:hover{text-decoration:underline}
+.crumbs .sep{color:var(--ink-faint)}
+.crumbs .current{color:var(--ink);font-weight:600}
+.back-row{margin-bottom:1rem}
+.back-btn{display:inline-flex;align-items:center;gap:6px;background:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:.86rem;font-weight:600;color:var(--ink-soft)}
+.back-btn:hover{background:var(--surface-2);color:var(--ink)}
+.back-btn svg{width:14px;height:14px;stroke:currentColor}
+
+.choice-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.choice-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-m);padding:20px;text-align:left;display:flex;align-items:center;gap:14px;transition:border-color .15s,transform .15s}
+.choice-card:hover{border-color:var(--green-600);transform:translateY(-2px)}
+.choice-card .dot{width:10px;height:10px;border-radius:50%;background:var(--green-600);flex-shrink:0}
+.choice-card strong{display:block;font-family:var(--font-display);font-size:1.08rem}
+.choice-card small{color:var(--ink-faint);font-size:.8rem}
+
+.year-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.year-chip{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-s);padding:14px 8px;text-align:center;font-family:var(--font-display);font-weight:600;font-size:1.05rem}
+.year-chip:hover{border-color:var(--green-600);background:var(--chip-bg)}
+
+/* ---------- result / book cards ---------- */
+.result-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.result-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-m);padding:18px;display:flex;flex-direction:column;gap:10px}
+.result-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.result-code{font-family:var(--font-display);font-weight:600;font-size:1.08rem}
+.result-title{color:var(--ink-soft);font-size:.9rem}
+.result-meta{display:flex;gap:6px;flex-wrap:wrap}
+.result-actions{display:flex;gap:8px;margin-top:auto;padding-top:4px}
+.result-actions .btn{flex:1}
+.book-card .result-code{font-size:1rem}
+.book-desc{color:var(--ink-soft);font-size:.85rem;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+.empty-state{background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius-m);padding:2.6rem 1.5rem;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.empty-state .ring{width:52px;height:52px;border-radius:50%;background:var(--surface-2);display:flex;align-items:center;justify-content:center;color:var(--ink-faint)}
+.empty-state .ring svg{width:24px;height:24px;stroke:currentColor}
+.empty-state h3{font-size:1.05rem}
+.empty-state p{color:var(--ink-soft);font-size:.88rem;max-width:40ch}
+
+/* ---------- admin ---------- */
+.admin-gate{max-width:420px;margin:3rem auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-l);padding:2rem;text-align:center;display:flex;flex-direction:column;gap:14px}
+.admin-gate .ring{width:52px;height:52px;border-radius:50%;background:var(--chip-bg);color:var(--accent-text);display:flex;align-items:center;justify-content:center;margin:0 auto}
+.admin-gate .ring svg{width:24px;height:24px;stroke:currentColor}
+.admin-gate input{border:1px solid var(--line);border-radius:999px;padding:11px 18px;text-align:center;font-size:.95rem;background:var(--bg)}
+.admin-tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:1.4rem}
+.admin-tab{background:none;border:0;padding:10px 4px;font-weight:600;color:var(--ink-faint);border-bottom:2px solid transparent;margin-right:18px}
+.admin-tab[aria-current="true"]{color:var(--accent-text);border-color:var(--accent-text)}
+.admin-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:1rem;flex-wrap:wrap}
+.admin-list{display:flex;flex-direction:column;gap:8px}
+.admin-row{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-m);padding:13px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.admin-row .info{flex:1;min-width:180px}
+.admin-row .info strong{font-family:var(--font-display);font-size:.98rem;display:block}
+.admin-row .info span{font-size:.78rem;color:var(--ink-faint)}
+.admin-row .row-actions{display:flex;gap:6px;flex-wrap:wrap}
+
+.form-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-m);padding:1.4rem;margin-bottom:1.6rem}
+.form-card h3{font-size:1.05rem;margin-bottom:1rem}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-grid .full{grid-column:1/-1}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:.8rem;font-weight:600;color:var(--ink-soft)}
+.field input,.field select,.field textarea{border:1px solid var(--line);border-radius:var(--radius-s);padding:9px 12px;background:var(--bg);font-size:.92rem;width:100%}
+.field textarea{resize:vertical;min-height:70px}
+.field input[type="file"]{padding:7px}
+.form-actions{display:flex;gap:10px;margin-top:1.1rem;flex-wrap:wrap}
+@media (max-width:560px){.form-grid{grid-template-columns:1fr}}
+
+.stat-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:1.6rem}
+.stat-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-m);padding:14px 18px;min-width:140px}
+.stat-box strong{display:block;font-family:var(--font-display);font-size:1.5rem}
+.stat-box span{font-size:.78rem;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;z-index:50;background:rgba(5,15,10,.55);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-left,0px))}
+.modal[hidden]{display:none}
+.modal-card{background:var(--surface);border-radius:var(--radius-m);width:min(820px,100%);max-height:88vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--shadow)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.modal-head h3{font-size:1rem}
+.modal-close{background:none;border:0;padding:6px;border-radius:8px;color:var(--ink-faint)}
+.modal-close:hover{background:var(--surface-2);color:var(--ink)}
+.modal-close svg{width:18px;height:18px;stroke:currentColor}
+.modal-body{flex:1;min-height:0;display:flex;flex-direction:column}
+.modal-body iframe{flex:1;width:100%;border:0;background:#525659;min-height:420px}
+.modal-fallback{padding:12px 18px;border-top:1px solid var(--line);font-size:.82rem;color:var(--ink-soft);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+
+/* ---------- toasts ---------- */
+#toastHost{position:fixed;bottom:max(16px,env(safe-area-inset-bottom,0px));left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:60;pointer-events:none}
+.toast{background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:.86rem;font-weight:500;box-shadow:var(--shadow);max-width:90vw}
+.toast.err{background:var(--danger)}
+
+/* ---------- footer ---------- */
+.site-footer{background:var(--green-900);color:rgba(255,255,255,.75);margin-top:3rem}
+.footer-inner{padding-block:1.8rem;display:flex;flex-direction:column;gap:10px}
+.footer-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.footer-brand{display:flex;align-items:center;gap:10px}
+.footer-brand img{width:30px;height:30px;border-radius:50%;background:#fff;object-fit:contain;padding:2px}
+.footer-brand strong{color:#fff;font-family:var(--font-display);font-size:.95rem}
+.footer-links{display:flex;gap:16px;font-size:.82rem}
+.footer-links button{background:none;border:0;color:rgba(255,255,255,.75)}
+.footer-links button:hover{color:#fff}
+.footer-credit{font-size:.78rem;color:rgba(255,255,255,.55);border-top:1px solid rgba(255,255,255,.1);padding-top:12px}
+
+.skeleton{background:linear-gradient(90deg,var(--surface-2) 25%,var(--surface) 37%,var(--surface-2) 63%);background-size:400% 100%;animation:shimmer 1.4s infinite;border-radius:var(--radius-m);height:120px}
+@keyframes shimmer{0%{background-position:100% 0}100%{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+</style>
+
+<div id="app"></div>
+<div id="toastHost" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ===================== config ===================== */
+var LOGO_URL = "./images/FUNAI-LOGO%20main.png";
+
+var DEPARTMENTS = [
+  {code:"CSC", name:"Computer Science"},
+  {code:"GLY", name:"Geology"},
+  {code:"GPY", name:"Geophysics"},
+  {code:"PHY", name:"Physics"},
+  {code:"MTH", name:"Mathematics"},
+  {code:"STA", name:"Statistics"},
+  {code:"CHM", name:"Chemistry"}
+];
+var EXAM_TYPES = [
+  {code:"main", name:"Main Exam", desc:"End-of-semester examination past questions"},
+  {code:"mid", name:"Mid Semester", desc:"Mid-semester test / continuous assessment questions"}
+];
+var YEAR_START = 2016;
+var YEAR_NOW = new Date().getFullYear();
+
+function deptName(code){ var d = DEPARTMENTS.filter(function(x){return x.code===code})[0]; return d ? d.name : code; }
+function examName(code){ var e = EXAM_TYPES.filter(function(x){return x.code===code})[0]; return e ? e.name : code; }
+function years(){ var out=[]; for(var y=YEAR_NOW;y>=YEAR_START;y--) out.push(y); return out; }
+
+/* ===================== helpers ===================== */
+function esc(s){
+  return String(s===undefined||s===null?"":s).replace(/[&<>"']/g,function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function $(sel,root){ return (root||document).querySelector(sel); }
+function $all(sel,root){ return Array.prototype.slice.call((root||document).querySelectorAll(sel)); }
+function fmtBytes(n){
+  if(!n && n!==0) return "";
+  if(n < 1024*1024) return (n/1024).toFixed(0) + " KB";
+  return (n/(1024*1024)).toFixed(1) + " MB";
+}
+function fmtDate(iso){
+  try{ var d = new Date(iso); return d.toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"}); }
+  catch(e){ return ""; }
+}
+function toast(msg, isErr){
+  var host = $("#toastHost");
+  var el = document.createElement("div");
+  el.className = "toast" + (isErr ? " err" : "");
+  el.textContent = msg;
+  host.appendChild(el);
+  setTimeout(function(){ el.remove(); }, 4200);
+}
+function svgIcon(name){
+  var icons = {
+    search:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>',
+    back:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>',
+    close:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>',
+    menu:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+    eye:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>',
+    download:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>',
+    lock:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 118 0v4"/></svg>',
+    empty:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.5 12a2 2 0 01-2 1.8H7.5a2 2 0 01-2-1.8L4 7z"/><path d="M9 7V5a3 3 0 016 0v2"/></svg>',
+    trash:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2m-9 0l1 13a1 1 0 001 1h8a1 1 0 001-1l1-13"/></svg>',
+    edit:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>',
+    book:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V4H6.5A2.5 2.5 0 004 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 006.5 22H20v-3"/></svg>'
+  };
+  return icons[name] || "";
+}
+
+/* ===================== state ===================== */
+var state = {
+  view: "home",
+  step: 1,
+  dept: null,
+  examType: null,
+  year: null,
+  search: "",
+  searching: false,
+  questions: [],
+  books: [],
+  dataReady: false,
+  apiReady: false,
+  apiError: "",
+  adminUnlocked: false,
+  adminTab: "questions",
+  preview: null /* {title, url} */
+};
+
+/* ===================== backend API ===================== */
+function apiRequest(url, options){
+  return fetch(url, options || {}).then(function(response){
+    return response.json().catch(function(){ return {}; }).then(function(data){
+      if(!response.ok) throw new Error(data.error || "The server could not complete the request.");
+      return data;
+    });
+  });
+}
+function refreshLibrary(){
+  return apiRequest("/api/library").then(function(data){
+    state.questions = data.questions;
+    state.books = data.books;
+    state.dataReady = true;
+    state.apiError = "";
+    refreshDataViews();
+  });
+}
+function initCapabilities(){
+  Promise.all([
+    apiRequest("/api/library"),
+    apiRequest("/api/admin/session")
+  ]).then(function(results){
+    state.questions = results[0].questions;
+    state.books = results[0].books;
+    state.dataReady = true;
+    state.adminUnlocked = results[1].authenticated;
+    state.apiReady = true;
+    state.apiError = "";
+    render();
+  }).catch(function(error){
+    state.apiReady = true;
+    state.apiError = error.message;
+    toast("Couldn't connect to the library backend: " + error.message, true);
+    render();
+  });
+}
+
+/* ===================== routing ===================== */
+var VALID_VIEWS = {home:1, browse:1, books:1, admin:1};
+function navigate(view, push){
+  if(!VALID_VIEWS[view]) view = "home";
+  state.view = view;
+  state.search = "";
+  state.searching = false;
+  if(view === "browse"){ state.step = 1; state.dept=null; state.examType=null; state.year=null; }
+  if(push !== false) location.hash = "#" + view;
+  renderShell();
+}
+window.addEventListener("hashchange", function(){
+  var v = location.hash.replace("#","") || "home";
+  if(v !== state.view){ state.view = VALID_VIEWS[v] ? v : "home"; state.search=""; state.searching=false; renderShell(); }
+});
+
+/* ===================== render: shell ===================== */
+function renderShell(){
+  var app = $("#app");
+  app.innerHTML =
+    '<header class="site-header"><div class="wrap header-inner">' +
+      '<a class="brand" href="#home" data-nav="home"><span class="brand-badge">' +
+        (LOGO_URL ? '<img src="'+esc(LOGO_URL)+'" alt="AE-FUNAI logo">' : '') +
+      '</span><span class="brand-text"><strong>AE-FUNAI</strong><small>Physical Science Past Questions</small></span></a>' +
+      '<div class="header-tools" id="headerTools">' +
+        '<nav class="main-nav" id="mainNav" aria-label="Main navigation">' +
+          navBtn("home","Home") + navBtn("browse","Browse") + navBtn("books","Academic Books") + navBtn("admin","Admin") +
+        '</nav>' +
+        '<div class="header-search" id="headerSearchWrap"><span aria-hidden="true">'+svgIcon("search")+'</span>' +
+          '<input type="search" id="headerSearch" placeholder="Search course code, title, year…" aria-label="Search past questions and books" value="'+esc(state.search)+'">' +
+        '</div>' +
+      '</div>' +
+      '<button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-controls="headerTools" aria-expanded="false">'+svgIcon("menu")+'</button>' +
+    '</div></header>' +
+    '<main id="view"></main>' +
+    '<footer class="site-footer"><div class="wrap footer-inner">' +
+      '<div class="footer-top">' +
+        '<div class="footer-brand">' + (LOGO_URL ? '<img src="'+esc(LOGO_URL)+'" alt="">' : '') + '<strong>AE-FUNAI &middot; Faculty of Physical Science</strong></div>' +
+        '<div class="footer-links">' +
+          '<button data-nav="home">Home</button><button data-nav="browse">Browse</button><button data-nav="books">Academic Books</button><button data-nav="admin">Admin</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="footer-credit">This site is owned by TechTitan. Built by TECHTITAN NETWORKS.</div>' +
+    '</div></footer>' +
+    '<div class="modal" id="previewModal" hidden>' +
+      '<div class="modal-card">' +
+        '<div class="modal-head"><h3 id="previewTitle"></h3><button class="modal-close" id="previewClose" aria-label="Close preview">'+svgIcon("close")+'</button></div>' +
+        '<div class="modal-body"><iframe id="previewFrame" title="Document preview"></iframe></div>' +
+        '<div class="modal-fallback"><span>Having trouble viewing it here?</span><a class="btn btn-ghost btn-sm" id="previewOpenNew" href="#" target="_blank" rel="noopener">Open in new tab ↗</a></div>' +
+      '</div>' +
+    '</div>';
+
+  bindShellEvents();
+  render();
+}
+
+function navBtn(view,label){
+  return '<button data-nav="'+view+'"'+(state.view===view?' aria-current="page"':'')+'>'+label+'</button>';
+}
+
+function bindShellEvents(){
+  $all("[data-nav]").forEach(function(btn){
+    btn.addEventListener("click", function(e){
+      e.preventDefault();
+      $("#mainNav").classList.remove("open");
+      $("#headerTools").classList.remove("open");
+      $("#navToggle").setAttribute("aria-expanded","false");
+      navigate(btn.getAttribute("data-nav"));
+    });
+  });
+  var navToggle = $("#navToggle");
+  if(navToggle){
+    navToggle.addEventListener("click", function(){
+      var isOpen = $("#headerTools").classList.toggle("open");
+      navToggle.setAttribute("aria-expanded",String(isOpen));
+    });
+  }
+  var hs = $("#headerSearch");
+  if(hs){
+    hs.addEventListener("input", debounce(function(){
+      state.search = hs.value;
+      state.searching = state.search.trim().length > 0;
+      renderView();
+    }, 180));
+    hs.addEventListener("keydown", function(e){
+      if(e.key === "Escape"){ hs.value=""; state.search=""; state.searching=false; renderView(); }
+    });
+  }
+  $("#previewClose").addEventListener("click", closePreview);
+  $("#previewModal").addEventListener("click", function(e){ if(e.target.id === "previewModal") closePreview(); });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && !$("#previewModal").hasAttribute("hidden")) closePreview();
+  });
+}
+
+function debounce(fn, ms){
+  var t;
+  return function(){
+    var args = arguments, ctx = this;
+    clearTimeout(t);
+    t = setTimeout(function(){ fn.apply(ctx, args); }, ms);
+  };
+}
+
+/* ===================== preview modal ===================== */
+function openPreview(title, url){
+  state.preview = {title:title, url:url};
+  $("#previewTitle").textContent = title;
+  $("#previewFrame").src = url;
+  $("#previewOpenNew").href = url;
+  $("#previewModal").removeAttribute("hidden");
+}
+function closePreview(){
+  $("#previewModal").setAttribute("hidden","");
+  $("#previewFrame").src = "about:blank";
+  state.preview = null;
+}
+
+/* ===================== master render ===================== */
+function render(){
+  if(!$("#app").firstChild){ renderShell(); return; }
+  renderView();
+}
+function renderView(){
+  var v = $("#view");
+  if(!v) return;
+  if(state.searching){ v.innerHTML = viewSearch(); bindSearchEvents(); return; }
+  if(state.view === "home") { v.innerHTML = viewHome(); bindHomeEvents(); }
+  else if(state.view === "browse"){ v.innerHTML = viewBrowse(); bindBrowseEvents(); }
+  else if(state.view === "books"){ v.innerHTML = viewBooks(); bindBooksEvents(); }
+  else if(state.view === "admin"){ v.innerHTML = viewAdmin(); bindAdminEvents(); }
+}
+function refreshDataViews(){
+  /* Update data-driven parts without replacing any admin form in progress. */
+  if(!$("#app").firstChild) return;
+  if(state.searching){ var sr = $("#searchResults"); if(sr){ sr.innerHTML = searchResultsHTML(); bindSearchEvents(); } return; }
+  if(state.view === "home"){ renderView(); }
+  else if(state.view === "browse" && state.step === 4){ var rg=$("#resultsArea"); if(rg){ rg.innerHTML = resultsAreaHTML(); bindResultActions(rg); } }
+  else if(state.view === "books"){ var bg=$("#booksArea"); if(bg){ bg.innerHTML = booksAreaHTML(); bindResultActions(bg); } }
+  else if(state.view === "admin"){
+    var ql = $("#adminQuestionsList"); if(ql) ql.innerHTML = adminQuestionsListHTML();
+    var bl = $("#adminBooksList"); if(bl) bl.innerHTML = adminBooksListHTML();
+    var stats = $("#adminStats"); if(stats) stats.innerHTML = adminStatsHTML();
+    bindAdminListEvents();
+  }
+}
+
+/* ===================== HOME ===================== */
+function viewHome(){
+  var qCount = state.questions.length;
+  var bCount = state.books.length;
+  return (
+    '<section class="hero"><div class="wrap hero-inner"><div class="hero-copy">' +
+      '<span class="hero-eyebrow">Faculty of Physical Science</span>' +
+      '<h1>Past Question Library</h1>' +
+      '<p class="lede">Browse, search and download past examination questions and academic books for Computer Science, Geology, Geophysics, Physics, Mathematics, Statistics and Chemistry — 2016 to date.</p>' +
+      '<div class="hero-search"><input type="search" id="homeSearch" placeholder="Try “CSC301” or “Geophysics 2023”…" aria-label="Search"><button class="btn btn-primary" id="homeSearchBtn">'+svgIcon("search")+'<span>Search</span></button></div>' +
+      '<div class="hero-cta"><button class="btn btn-light" data-nav="browse">Browse by department</button><button class="btn btn-ghost" style="border-color:rgba(255,255,255,.35);color:#fff" data-nav="books">Academic books</button></div>' +
+      '<div class="hero-stats">' +
+        '<div><strong>'+ (state.dataReady ? qCount : "–") +'</strong><span>Past questions</span></div>' +
+        '<div><strong>7</strong><span>Departments</span></div>' +
+        '<div><strong>'+ (state.dataReady ? bCount : "–") +'</strong><span>Academic books</span></div>' +
+  
+      '</div>' +
+    '</div><aside class="hero-feature" aria-label="AE-FUNAI faculty library">' +
+      '<div class="hero-feature-mark"><img src="'+esc(LOGO_URL)+'" alt="Alex Ekwueme Federal University Ndufu-Alike logo"></div>' +
+      '<div><div class="hero-feature-copy"><span>Faculty library</span><strong>One library. Seven departments.</strong></div>' +
+        '<div class="hero-departments"><span>CSC</span><span>Geology</span><span>Geophysics</span><span>Physics</span><span>Maths</span><span>Statistics</span><span>Chemistry</span></div>' +
+      '</div>' +
+    '</aside></div></section>' +
+
+    '<section class="section wrap">' +
+      '<div class="section-head"><div><span class="eyebrow">Step 1</span><h2>Choose a department</h2><p>Pick a department to view its main and mid-semester past questions.</p></div></div>' +
+      '<div class="dept-grid">' + DEPARTMENTS.map(function(d){
+        var n = state.questions.filter(function(q){return q.department===d.code;}).length;
+        return '<button class="dept-card" data-dept="'+d.code+'"><span class="dept-mono">'+d.code+'</span><h3>'+esc(d.name)+'</h3><span class="count">'+(state.dataReady ? n+' uploaded' : '…')+'</span></button>';
+      }).join("") + '</div>' +
+    '</section>' +
+
+    '<section class="section wrap" style="padding-top:0">' +
+      '<div class="section-head"><div><span class="eyebrow">Also available</span><h2>Academic books</h2><p>Reference texts and course material added by lecturers.</p></div><button class="btn btn-ghost" data-nav="books">View all</button></div>' +
+      (state.dataReady && bCount === 0
+        ? emptyState("book","No academic books yet","Lecturers can add reference books and course texts from the admin dashboard.")
+        : '<div class="result-grid">' + state.books.slice(0,3).map(bookCardHTML).join("") + '</div>'
+      ) +
+    '</section>'
+  );
+}
+function bindHomeEvents(){
+  $all('[data-dept]').forEach(function(btn){
+    btn.addEventListener("click", function(){
+      state.dept = btn.getAttribute("data-dept");
+      state.step = 2;
+      navigate("browse");
+    });
+  });
+  var hs = $("#homeSearch"), hb = $("#homeSearchBtn");
+  if(hs){
+    function go(){ state.search = hs.value; state.searching = state.search.trim().length>0; $("#headerSearch").value = state.search; renderView(); }
+    hb.addEventListener("click", go);
+    hs.addEventListener("keydown", function(e){ if(e.key==="Enter") go(); });
+  }
+  bindResultActions($("#view"));
+}
+
+/* ===================== BROWSE (stepper) ===================== */
+function viewBrowse(){
+  var html = '<section class="section wrap">';
+  html += crumbsHTML();
+
+  if(state.step === 1){
+    html += '<div class="section-head"><div><span class="eyebrow">Step 1 of 3</span><h2>Choose a department</h2></div></div>';
+    html += '<div class="dept-grid">' + DEPARTMENTS.map(function(d){
+      var n = state.questions.filter(function(q){return q.department===d.code;}).length;
+      return '<button class="dept-card" data-dept="'+d.code+'"><span class="dept-mono">'+d.code+'</span><h3>'+esc(d.name)+'</h3><span class="count">'+(state.dataReady ? n+' uploaded' : '…')+'</span></button>';
+    }).join("") + '</div>';
+  }
+  else if(state.step === 2){
+    html += backRow("Change department");
+    html += '<div class="section-head"><div><span class="eyebrow">Step 2 of 3 &middot; '+esc(deptName(state.dept))+'</span><h2>Choose exam type</h2></div></div>';
+    html += '<div class="choice-grid">' + EXAM_TYPES.map(function(t){
+      return '<button class="choice-card" data-type="'+t.code+'"><span class="dot"></span><span><strong>'+esc(t.name)+'</strong><small>'+esc(t.desc)+'</small></span></button>';
+    }).join("") + '</div>';
+  }
+  else if(state.step === 3){
+    html += backRow("Change exam type");
+    html += '<div class="section-head"><div><span class="eyebrow">Step 3 of 3 &middot; '+esc(deptName(state.dept))+' &middot; '+esc(examName(state.examType))+'</span><h2>Choose a year</h2></div></div>';
+    html += '<div class="year-grid">' + years().map(function(y){
+      return '<button class="year-chip" data-year="'+y+'">'+y+'</button>';
+    }).join("") + '</div>';
+  }
+  else if(state.step === 4){
+    html += backRow("Change year");
+    html += '<div class="section-head"><div><span class="eyebrow">Results</span><h2>'+esc(deptName(state.dept))+' &middot; '+esc(examName(state.examType))+' &middot; '+state.year+'</h2></div></div>';
+    html += '<div id="resultsArea">' + resultsAreaHTML() + '</div>';
+  }
+  html += '</section>';
+  return html;
+}
+function crumbsHTML(){
+  var parts = [];
+  parts.push('<button data-crumb="1">Browse</button>');
+  if(state.dept){ parts.push('<span class="sep">/</span>'); parts.push(state.step===2 ? '<span class="current">'+esc(deptName(state.dept))+'</span>' : '<button data-crumb="2">'+esc(deptName(state.dept))+'</button>'); }
+  if(state.examType){ parts.push('<span class="sep">/</span>'); parts.push(state.step===3 ? '<span class="current">'+esc(examName(state.examType))+'</span>' : '<button data-crumb="3">'+esc(examName(state.examType))+'</button>'); }
+  if(state.year){ parts.push('<span class="sep">/</span>'); parts.push('<span class="current">'+state.year+'</span>'); }
+  return '<nav class="crumbs" aria-label="Breadcrumb">' + parts.join("") + '</nav>';
+}
+function backRow(label){
+  return '<div class="back-row"><button class="back-btn" id="stepBack">'+svgIcon("back")+'<span>'+label+'</span></button></div>';
+}
+function resultsAreaHTML(){
+  var list = state.questions.filter(function(q){
+    return q.department === state.dept && q.examType === state.examType && String(q.year) === String(state.year);
+  });
+  if(!state.dataReady) return skeletonGrid();
+  if(list.length === 0){
+    return emptyState("empty","No past questions here yet",
+      "Nothing has been uploaded for "+esc(deptName(state.dept))+" "+esc(examName(state.examType))+" "+state.year+" yet. Try another year, or check back soon.");
+  }
+  return '<div class="result-grid">' + list.map(questionCardHTML).join("") + '</div>';
+}
+function bindBrowseEvents(){
+  $all('[data-dept]').forEach(function(btn){
+    btn.addEventListener("click", function(){ state.dept = btn.getAttribute("data-dept"); state.step = 2; renderView(); });
+  });
+  $all('[data-type]').forEach(function(btn){
+    btn.addEventListener("click", function(){ state.examType = btn.getAttribute("data-type"); state.step = 3; renderView(); });
+  });
+  $all('[data-year]').forEach(function(btn){
+    btn.addEventListener("click", function(){ state.year = btn.getAttribute("data-year"); state.step = 4; renderView(); });
+  });
+  var back = $("#stepBack");
+  if(back) back.addEventListener("click", function(){ state.step = Math.max(1, state.step-1); renderView(); });
+  $all('[data-crumb]').forEach(function(btn){
+    btn.addEventListener("click", function(){ state.step = parseInt(btn.getAttribute("data-crumb"),10); renderView(); });
+  });
+  bindResultActions($("#view"));
+}
+
+/* ===================== BOOKS ===================== */
+function viewBooks(){
+  var html = '<section class="section wrap">';
+  html += '<div class="section-head"><div><span class="eyebrow">Library</span><h2>Academic Books</h2><p>Reference texts and course material for the Faculty of Physical Science.</p></div></div>';
+  html += '<div id="booksArea">' + booksAreaHTML() + '</div>';
+  html += '</section>';
+  return html;
+}
+function booksAreaHTML(){
+  if(!state.dataReady) return skeletonGrid();
+  if(state.books.length === 0){
+    return emptyState("book","No academic books yet","Lecturers can add reference books and course texts from the admin dashboard.");
+  }
+  return '<div class="result-grid">' + state.books.map(bookCardHTML).join("") + '</div>';
+}
+function bindBooksEvents(){ bindResultActions($("#view")); }
+
+/* ===================== SEARCH ===================== */
+function viewSearch(){
+  return '<section class="section wrap">' +
+    '<div class="section-head"><div><span class="eyebrow">Search</span><h2>Results for “'+esc(state.search)+'”</h2></div>' +
+    '<button class="btn btn-ghost" id="clearSearch">Clear search</button></div>' +
+    '<div id="searchResults">' + searchResultsHTML() + '</div>' +
+  '</section>';
+}
+function matchQuestion(q, needle){
+  var hay = [q.courseCode, q.courseTitle, deptName(q.department), examName(q.examType), String(q.year)].join(" ").toLowerCase();
+  return hay.indexOf(needle) !== -1;
+}
+function matchBook(b, needle){
+  var deptLabel = b.department === "General" ? "General" : deptName(b.department);
+  var hay = [b.title, b.author, deptLabel].join(" ").toLowerCase();
+  return hay.indexOf(needle) !== -1;
+}
+function searchResultsHTML(){
+  if(!state.dataReady) return skeletonGrid();
+  var needle = state.search.trim().toLowerCase();
+  var qs = state.questions.filter(function(q){ return matchQuestion(q, needle); });
+  var bs = state.books.filter(function(b){ return matchBook(b, needle); });
+  if(qs.length === 0 && bs.length === 0){
+    return emptyState("search","No matches","Nothing matched “"+esc(state.search)+"”. Try a course code like CSC301, a department, or a year.");
+  }
+  var html = "";
+  if(qs.length){ html += '<h3 style="margin:0 0 10px;font-size:1rem">Past questions</h3><div class="result-grid" style="margin-bottom:1.6rem">' + qs.map(questionCardHTML).join("") + '</div>'; }
+  if(bs.length){ html += '<h3 style="margin:0 0 10px;font-size:1rem">Academic books</h3><div class="result-grid">' + bs.map(bookCardHTML).join("") + '</div>'; }
+  return html;
+}
+function bindSearchEvents(){
+  var c = $("#clearSearch");
+  if(c) c.addEventListener("click", function(){ state.search=""; state.searching=false; var hs=$("#headerSearch"); if(hs) hs.value=""; renderView(); });
+  bindResultActions($("#view"));
+}
+
+/* ===================== cards ===================== */
+function questionCardHTML(q){
+  var url = q.fileUrl || ("/_blob/" + q.fileAssetId);
+  return '<div class="result-card">' +
+    '<div class="result-top"><div><div class="result-code">'+esc(q.courseCode)+'</div><div class="result-title">'+esc(q.courseTitle)+'</div></div></div>' +
+    '<div class="result-meta"><span class="chip chip-green">'+esc(deptName(q.department))+'</span><span class="chip">'+esc(examName(q.examType))+'</span><span class="chip">'+esc(q.year)+'</span></div>' +
+    (q.fileSize ? '<span style="font-size:.76rem;color:var(--ink-faint)">'+fmtBytes(q.fileSize)+'</span>' : '') +
+    '<div class="result-actions">' +
+      '<button class="btn btn-ghost btn-sm icon-btn" data-preview-title="'+esc(q.courseCode+' — '+q.courseTitle)+'" data-preview-url="'+esc(url)+'">'+svgIcon("eye")+'<span>Preview</span></button>' +
+      '<a class="btn btn-primary btn-sm icon-btn" href="'+esc(url)+'" target="_blank" rel="noopener">'+svgIcon("download")+'<span>Download</span></a>' +
+    '</div>' +
+  '</div>';
+}
+function bookCardHTML(b){
+  var url = b.fileUrl || ("/_blob/" + b.fileAssetId);
+  return '<div class="result-card book-card">' +
+    '<div class="result-top"><div><div class="result-code">'+esc(b.title)+'</div><div class="result-title">'+esc(b.author)+'</div></div></div>' +
+    '<div class="result-meta"><span class="chip chip-green">'+esc(b.department && b.department!=="General" ? deptName(b.department) : "General")+'</span></div>' +
+    (b.description ? '<p class="book-desc">'+esc(b.description)+'</p>' : '') +
+    '<div class="result-actions">' +
+      '<button class="btn btn-ghost btn-sm icon-btn" data-preview-title="'+esc(b.title)+'" data-preview-url="'+esc(url)+'">'+svgIcon("eye")+'<span>Preview</span></button>' +
+      '<a class="btn btn-primary btn-sm icon-btn" href="'+esc(url)+'" target="_blank" rel="noopener">'+svgIcon("download")+'<span>Download</span></a>' +
+    '</div>' +
+  '</div>';
+}
+function bindResultActions(root){
+  $all('[data-preview-url]', root).forEach(function(btn){
+    btn.addEventListener("click", function(){
+      openPreview(btn.getAttribute("data-preview-title"), btn.getAttribute("data-preview-url"));
+    });
+  });
+}
+function emptyState(icon,title,body){
+  return '<div class="empty-state"><div class="ring">'+svgIcon(icon)+'</div><h3>'+title+'</h3><p>'+body+'</p></div>';
+}
+function skeletonGrid(){
+  return '<div class="result-grid"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>';
+}
+
+/* ===================== ADMIN ===================== */
+function viewAdmin(){
+  if(!state.apiReady){
+    return '<section class="section wrap"><div class="admin-gate"><div class="ring">'+svgIcon("lock")+'</div><h3>Checking access…</h3><p style="color:var(--ink-soft);font-size:.88rem">One moment.</p></div></section>';
+  }
+  if(state.apiError){
+    return '<section class="section wrap"><div class="admin-gate"><div class="ring">'+svgIcon("lock")+'</div><h3>Backend unavailable</h3>' +
+      '<p style="color:var(--ink-soft);font-size:.88rem">'+esc(state.apiError)+'</p>' +
+    '</div></section>';
+  }
+  if(!state.adminUnlocked){
+    return '<section class="section wrap"><div class="admin-gate">' +
+      '<div class="ring">'+svgIcon("lock")+'</div><h3>Lecturer / Admin sign-in</h3>' +
+      '<p style="color:var(--ink-soft);font-size:.88rem">Enter the admin passcode to manage past questions and academic books.</p>' +
+      '<input type="password" id="adminPass" placeholder="Admin passcode" autocomplete="off">' +
+      '<button class="btn btn-primary" id="adminUnlockBtn">Unlock dashboard</button>' +
+    '</div></section>';
+  }
+  return '<section class="section wrap">' +
+    '<div class="admin-head"><div><span class="eyebrow">Admin dashboard</span><h2>Manage the library</h2></div>' +
+      '<button class="btn btn-ghost btn-sm" id="adminLockBtn">Lock dashboard</button></div>' +
+    '<div id="adminStats">' + adminStatsHTML() + '</div>' +
+    '<div class="admin-tabs">' +
+      '<button class="admin-tab" data-tab="questions" aria-current="'+(state.adminTab==="questions")+'">Past Questions</button>' +
+      '<button class="admin-tab" data-tab="books" aria-current="'+(state.adminTab==="books")+'">Academic Books</button>' +
+    '</div>' +
+    '<div id="adminFormArea">' + (state.adminTab==="questions" ? questionFormHTML() : bookFormHTML()) + '</div>' +
+    '<div class="admin-head"><h3 style="font-size:1rem">'+(state.adminTab==="questions" ? "Uploaded past questions" : "Uploaded books")+'</h3></div>' +
+    (state.adminTab==="questions"
+      ? '<div class="admin-list" id="adminQuestionsList">' + adminQuestionsListHTML() + '</div>'
+      : '<div class="admin-list" id="adminBooksList">' + adminBooksListHTML() + '</div>') +
+  '</section>';
+}
+function adminStatsHTML(){
+  return '<div class="stat-row">' +
+    '<div class="stat-box"><strong>'+state.questions.length+'</strong><span>Past questions</span></div>' +
+    '<div class="stat-box"><strong>'+state.books.length+'</strong><span>Academic books</span></div>' +
+    '<div class="stat-box"><strong>7</strong><span>Departments</span></div>' +
+  '</div>';
+}
+function questionFormHTML(){
+  return '<div class="form-card"><h3>Add a past question</h3><form id="questionForm">' +
+    '<div class="form-grid">' +
+      field('select','deptSel','Department', DEPARTMENTS.map(function(d){return {value:d.code,label:d.name};}), true) +
+      field('select','typeSel','Exam type', EXAM_TYPES.map(function(t){return {value:t.code,label:t.name};}), true) +
+      field('select','yearSel','Year', years().map(function(y){return {value:y,label:y};}), true) +
+      field('text','codeInput','Course code', null, true, 'e.g. CSC301') +
+      field('text','titleInput','Course title', null, true, 'e.g. Data Structures and Algorithms', 'full') +
+      field('file','fileInput','PDF file (max 32MB)', null, true, null, 'full') +
+    '</div>' +
+    '<div class="form-actions"><button type="submit" class="btn btn-primary" id="qSubmitBtn">Upload past question</button></div>' +
+  '</form></div>';
+}
+function bookFormHTML(){
+  return '<div class="form-card"><h3>Add an academic book</h3><form id="bookForm">' +
+    '<div class="form-grid">' +
+      field('text','bTitleInput','Title', null, true, 'e.g. Introduction to Algorithms') +
+      field('text','bAuthorInput','Author', null, true, 'e.g. T. Cormen') +
+      field('select','bDeptSel','Department / category', [{value:'General',label:'General'}].concat(DEPARTMENTS.map(function(d){return {value:d.code,label:d.name};})), true) +
+      field('file','bFileInput','PDF file (max 32MB)', null, true, null) +
+      field('textarea','bDescInput','Short description', null, false, 'What is this book useful for?', 'full') +
+    '</div>' +
+    '<div class="form-actions"><button type="submit" class="btn btn-primary" id="bSubmitBtn">Add book</button></div>' +
+  '</form></div>';
+}
+function field(type,id,label,options,required,placeholder,span){
+  var cls = 'field' + (span==='full' ? ' full' : '');
+  var req = required ? ' required' : '';
+  var ph = placeholder ? ' placeholder="'+esc(placeholder)+'"' : '';
+  var inner;
+  if(type === 'select'){
+    inner = '<select id="'+id+'"'+req+'><option value="">Select…</option>' + options.map(function(o){ return '<option value="'+esc(o.value)+'">'+esc(o.label)+'</option>'; }).join("") + '</select>';
+  } else if(type === 'textarea'){
+    inner = '<textarea id="'+id+'"'+ph+'></textarea>';
+  } else if(type === 'file'){
+    inner = '<input type="file" id="'+id+'" accept="application/pdf"'+req+'>';
+  } else {
+    inner = '<input type="text" id="'+id+'"'+ph+req+'>';
+  }
+  return '<div class="'+cls+'"><label for="'+id+'">'+label+(required?' *':'')+'</label>'+inner+'</div>';
+}
+function adminQuestionsListHTML(){
+  if(state.questions.length === 0) return emptyState("empty","No past questions uploaded yet","Use the form above to add the first one.");
+  var sorted = state.questions.slice().sort(function(a,b){ return (b.uploadedAt||"").localeCompare(a.uploadedAt||""); });
+  return sorted.map(function(q){
+    return '<div class="admin-row"><div class="info"><strong>'+esc(q.courseCode)+' — '+esc(q.courseTitle)+'</strong>' +
+      '<span>'+esc(deptName(q.department))+' &middot; '+esc(examName(q.examType))+' &middot; '+esc(q.year)+(q.uploadedAt ? ' &middot; added '+fmtDate(q.uploadedAt) : '')+'</span></div>' +
+      '<div class="row-actions">' +
+        '<button class="btn btn-ghost btn-sm icon-btn" data-edit-q="'+q.id+'">'+svgIcon("edit")+'<span>Edit</span></button>' +
+        '<button class="btn btn-danger btn-sm icon-btn" data-del-q="'+q.id+'">'+svgIcon("trash")+'<span>Delete</span></button>' +
+      '</div></div>';
+  }).join("");
+}
+function adminBooksListHTML(){
+  if(state.books.length === 0) return emptyState("empty","No books added yet","Use the form above to add the first one.");
+  var sorted = state.books.slice().sort(function(a,b){ return (b.uploadedAt||"").localeCompare(a.uploadedAt||""); });
+  return sorted.map(function(b){
+    return '<div class="admin-row"><div class="info"><strong>'+esc(b.title)+'</strong>' +
+      '<span>'+esc(b.author)+' &middot; '+esc(b.department==='General' ? 'General' : deptName(b.department))+(b.uploadedAt ? ' &middot; added '+fmtDate(b.uploadedAt) : '')+'</span></div>' +
+      '<div class="row-actions">' +
+        '<button class="btn btn-ghost btn-sm icon-btn" data-edit-b="'+b.id+'">'+svgIcon("edit")+'<span>Edit</span></button>' +
+        '<button class="btn btn-danger btn-sm icon-btn" data-del-b="'+b.id+'">'+svgIcon("trash")+'<span>Delete</span></button>' +
+      '</div></div>';
+  }).join("");
+}
+
+var editingQuestionId = null;
+var editingBookId = null;
+
+function bindAdminEvents(){
+  var unlockBtn = $("#adminUnlockBtn");
+  if(unlockBtn){
+    function tryUnlock(){
+      var password = $("#adminPass").value;
+      unlockBtn.disabled = true;
+      apiRequest("/api/admin/login", {
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({password:password})
+      }).then(function(){
+        state.adminUnlocked = true;
+        toast("Welcome back.");
+        renderView();
+      }).catch(function(error){
+        toast(error.message, true);
+        unlockBtn.disabled = false;
+      });
+    }
+    unlockBtn.addEventListener("click", tryUnlock);
+    $("#adminPass").addEventListener("keydown", function(e){ if(e.key==="Enter") tryUnlock(); });
+    return;
+  }
+  var lockBtn = $("#adminLockBtn");
+  if(lockBtn) lockBtn.addEventListener("click", function(){
+    apiRequest("/api/admin/logout", {method:"POST"}).then(function(){
+      state.adminUnlocked = false;
+      editingQuestionId=null;
+      editingBookId=null;
+      renderView();
+    }).catch(function(error){ toast(error.message, true); });
+  });
+
+  $all(".admin-tab").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      state.adminTab = btn.getAttribute("data-tab");
+      editingQuestionId = null; editingBookId = null;
+      renderView();
+    });
+  });
+
+  bindQuestionForm();
+  bindBookForm();
+  bindAdminListEvents();
+}
+function bindAdminListEvents(){
+  $all("[data-edit-q]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var id = btn.getAttribute("data-edit-q");
+      var q = state.questions.filter(function(x){return x.id===id;})[0];
+      if(!q) return;
+      editingQuestionId = id;
+      $("#adminFormArea").innerHTML = questionFormHTML();
+      $("#deptSel").value = q.department; $("#typeSel").value = q.examType; $("#yearSel").value = q.year;
+      $("#codeInput").value = q.courseCode; $("#titleInput").value = q.courseTitle;
+      $("#fileInput").removeAttribute("required");
+      $("#qSubmitBtn").textContent = "Save changes";
+      var cancelBtn = document.createElement("button");
+      cancelBtn.type = "button"; cancelBtn.className = "btn btn-ghost"; cancelBtn.textContent = "Cancel";
+      cancelBtn.addEventListener("click", function(){ editingQuestionId=null; $("#adminFormArea").innerHTML = questionFormHTML(); bindQuestionForm(); });
+      $("#questionForm .form-actions").appendChild(cancelBtn);
+      bindQuestionForm();
+      $("#adminFormArea").scrollIntoView({behavior:"smooth", block:"start"});
+    });
+  });
+  $all("[data-del-q]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var id = btn.getAttribute("data-del-q");
+      if(!confirmInline(btn, "Delete this past question?")) return;
+      deleteQuestion(id);
+    });
+  });
+  $all("[data-edit-b]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var id = btn.getAttribute("data-edit-b");
+      var b = state.books.filter(function(x){return x.id===id;})[0];
+      if(!b) return;
+      editingBookId = id;
+      $("#adminFormArea").innerHTML = bookFormHTML();
+      $("#bTitleInput").value = b.title; $("#bAuthorInput").value = b.author; $("#bDeptSel").value = b.department;
+      $("#bDescInput").value = b.description || "";
+      $("#bFileInput").removeAttribute("required");
+      $("#bSubmitBtn").textContent = "Save changes";
+      var cancelBtn = document.createElement("button");
+      cancelBtn.type = "button"; cancelBtn.className = "btn btn-ghost"; cancelBtn.textContent = "Cancel";
+      cancelBtn.addEventListener("click", function(){ editingBookId=null; $("#adminFormArea").innerHTML = bookFormHTML(); bindBookForm(); });
+      $("#bookForm .form-actions").appendChild(cancelBtn);
+      bindBookForm();
+      $("#adminFormArea").scrollIntoView({behavior:"smooth", block:"start"});
+    });
+  });
+  $all("[data-del-b]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var id = btn.getAttribute("data-del-b");
+      if(!confirmInline(btn, "Delete this book?")) return;
+      deleteBook(id);
+    });
+  });
+}
+function confirmInline(btn, msg){
+  if(btn.getAttribute("data-confirming") === "1"){ return true; }
+  btn.setAttribute("data-confirming","1");
+  var original = btn.innerHTML;
+  btn.innerHTML = '<span>Click again to confirm</span>';
+  setTimeout(function(){ btn.removeAttribute("data-confirming"); btn.innerHTML = original; }, 3000);
+  return false;
+}
+
+function bindQuestionForm(){
+  var f = $("#questionForm");
+  if(!f) return;
+  f.addEventListener("submit", function(e){
+    e.preventDefault();
+    submitQuestion();
+  });
+}
+function bindBookForm(){
+  var f = $("#bookForm");
+  if(!f) return;
+  f.addEventListener("submit", function(e){
+    e.preventDefault();
+    submitBook();
+  });
+}
+
+function submitQuestion(){
+  var dept = $("#deptSel").value, type = $("#typeSel").value, year = $("#yearSel").value;
+  var code = $("#codeInput").value.trim(), title = $("#titleInput").value.trim();
+  var fileEl = $("#fileInput");
+  var file = fileEl.files[0];
+  if(!dept || !type || !year || !code || !title){ toast("Please fill in every field.", true); return; }
+  if(!editingQuestionId && !file){ toast("Please choose a PDF file.", true); return; }
+
+  var btn = $("#qSubmitBtn");
+  btn.setAttribute("disabled",""); btn.textContent = "Uploading…";
+  var wasEditing = !!editingQuestionId;
+  var form = new FormData();
+  form.append("department", dept);
+  form.append("examType", type);
+  form.append("year", year);
+  form.append("courseCode", code);
+  form.append("courseTitle", title);
+  if(file) form.append("file", file);
+  apiRequest("/api/admin/questions" + (wasEditing ? "/" + encodeURIComponent(editingQuestionId) : ""), {
+    method:wasEditing ? "PATCH" : "POST",
+    body:form
+  }).then(function(){
+    toast(wasEditing ? "Past question updated." : "Past question uploaded.");
+    editingQuestionId=null;
+    renderView();
+    return refreshLibrary();
+  }).catch(function(error){
+    toast(error.message, true);
+    var button=$("#qSubmitBtn");
+    if(button){ button.removeAttribute("disabled"); button.textContent = editingQuestionId ? "Save changes" : "Upload past question"; }
+  });
+}
+
+function submitBook(){
+  var title = $("#bTitleInput").value.trim(), author = $("#bAuthorInput").value.trim(), dept = $("#bDeptSel").value;
+  var desc = $("#bDescInput").value.trim();
+  var fileEl = $("#bFileInput");
+  var file = fileEl.files[0];
+  if(!title || !author || !dept){ toast("Please fill in every field.", true); return; }
+  if(!editingBookId && !file){ toast("Please choose a PDF file.", true); return; }
+
+  var btn = $("#bSubmitBtn");
+  btn.setAttribute("disabled",""); btn.textContent = "Uploading…";
+  var wasEditing = !!editingBookId;
+  var form = new FormData();
+  form.append("title", title);
+  form.append("author", author);
+  form.append("department", dept);
+  form.append("description", desc);
+  if(file) form.append("file", file);
+  apiRequest("/api/admin/books" + (wasEditing ? "/" + encodeURIComponent(editingBookId) : ""), {
+    method:wasEditing ? "PATCH" : "POST",
+    body:form
+  }).then(function(){
+    toast(wasEditing ? "Book updated." : "Book added.");
+    editingBookId=null;
+    renderView();
+    return refreshLibrary();
+  }).catch(function(error){
+    toast(error.message, true);
+    var button=$("#bSubmitBtn");
+    if(button){ button.removeAttribute("disabled"); button.textContent = editingBookId ? "Save changes" : "Add book"; }
+  });
+}
+
+function deleteQuestion(id){
+  apiRequest("/api/admin/questions/" + encodeURIComponent(id), {method:"DELETE"}).then(function(){
+    toast("Past question deleted.");
+    return refreshLibrary();
+  }).catch(function(error){ toast(error.message, true); });
+}
+function deleteBook(id){
+  apiRequest("/api/admin/books/" + encodeURIComponent(id), {method:"DELETE"}).then(function(){
+    toast("Book deleted.");
+    return refreshLibrary();
+  }).catch(function(error){ toast(error.message, true); });
+}
+
+/* ===================== boot ===================== */
+function boot(){
+  var startView = (location.hash || "#home").replace("#","");
+  state.view = VALID_VIEWS[startView] ? startView : "home";
+  renderShell();
+  initCapabilities();
+}
+if(document.readyState === "loading"){
+  document.addEventListener("DOMContentLoaded", boot);
+} else {
+  boot();
+}
+
+})();
+</script>
+
+</body></html>

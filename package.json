@@ -1,0 +1,13 @@
+{
+  "name": "ae-funai-past-questions",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AE-FUNAI past questions library and admin API",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
