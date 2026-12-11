@@ -3,7 +3,7 @@
 <meta name="claude:search" content="Past-question and academic-book library for AE-FUNAI's Faculty of Physical Science. Browse by department, exam type and year, search instantly, preview PDFs in-browser, and download. Lecturers manage uploads from a passcode-gated admin dashboard. Green, white and black university branding, phone to desktop.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap">
 <style>
 /* ============================================================
    DESIGN PLAN
@@ -36,8 +36,8 @@
   --radius-s:8px;
   --radius-m:14px;
   --radius-l:22px;
-  --font-display:sans-serif;
-  --font-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-display:'Source Sans 3',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-body:'Source Sans 3',system-ui,-apple-system,'Segoe UI',sans-serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
@@ -187,13 +187,18 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .hero-departments{position:relative;z-index:1;display:flex;gap:7px;flex-wrap:wrap;margin-top:20px}
 .hero-departments span{padding:5px 10px;border:1px solid rgba(255,255,255,.2);border-radius:999px;color:rgba(255,255,255,.84);font-size:.74rem}
 @media (max-width:760px){
-  .hero-inner{grid-template-columns:1fr;gap:2rem;padding-block:2.5rem}
+  .wrap{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+  .hero-inner{grid-template-columns:1fr;gap:1.7rem;padding-block:2.1rem}
   .hero-feature{min-height:250px;padding:22px}
   .hero-feature-mark{width:82px;height:82px}
   .hero-feature-mark img{width:72px;height:72px}
   .hero-feature-copy{margin-top:24px}
   .hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem}
   .hero-stats div span{font-size:.66rem;letter-spacing:.03em}
+}
+@media (max-width:380px){
+  .wrap{padding-left:max(15px,env(safe-area-inset-left,0px));padding-right:max(15px,env(safe-area-inset-right,0px))}
+  .hero-feature{padding:18px}
 }
 
 /* ---------- section scaffolding ---------- */
@@ -207,7 +212,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .dept-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
 .dept-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-m);padding:18px;display:flex;flex-direction:column;gap:10px;text-align:left;transition:border-color .15s,transform .15s,box-shadow .15s}
 .dept-card:hover{border-color:var(--green-600);transform:translateY(-2px);box-shadow:var(--shadow)}
-.dept-mono{width:46px;height:46px;border-radius:50%;background:var(--accent-solid);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:600;font-size:.86rem}
+.dept-icon{width:46px;height:46px;border-radius:50%;background:var(--accent-solid);color:#fff;display:grid;place-items:center}
+.dept-icon svg{width:24px;height:24px;stroke:currentColor}
 .dept-card h3{font-size:1.02rem}
 .dept-card span.count{font-size:.78rem;color:var(--ink-faint)}
 
@@ -236,6 +242,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 /* ---------- result / book cards ---------- */
 .result-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
 .result-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-m);padding:18px;display:flex;flex-direction:column;gap:10px}
+@media (max-width:760px){
+  .section{padding-block:1.8rem}
+  .section-head{gap:.75rem;margin-bottom:1rem}
+  .dept-grid,.choice-grid,.result-grid{gap:12px}
+  .dept-card{padding:16px}
+}
+@media (max-width:380px){.dept-card{padding:14px}}
 .result-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
 .result-code{font-family:var(--font-display);font-weight:600;font-size:1.08rem}
 .result-title{color:var(--ink-soft);font-size:.9rem}
@@ -330,13 +343,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 var LOGO_URL = "./images/FUNAI-LOGO%20main.png";
 
 var DEPARTMENTS = [
-  {code:"CSC", name:"Computer Science"},
-  {code:"GLY", name:"Geology"},
-  {code:"GPY", name:"Geophysics"},
-  {code:"PHY", name:"Physics"},
-  {code:"MTH", name:"Mathematics"},
-  {code:"STA", name:"Statistics"},
-  {code:"CHM", name:"Chemistry"}
+  {code:"CSC", name:"Computer Science", icon:"computer"},
+  {code:"GLY", name:"Geology", icon:"geology"},
+  {code:"GPY", name:"Geophysics", icon:"geophysics"},
+  {code:"PHY", name:"Physics", icon:"physics"},
+  {code:"MTH", name:"Mathematics", icon:"mathematics"},
+  {code:"STA", name:"Statistics", icon:"statistics"},
+  {code:"CHM", name:"Chemistry", icon:"chemistry"}
 ];
 var EXAM_TYPES = [
   {code:"main", name:"Main Exam", desc:"End-of-semester examination past questions"},
@@ -376,6 +389,13 @@ function toast(msg, isErr){
 }
 function svgIcon(name){
   var icons = {
+    computer:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4M9 9l-2 2 2 2m6-4 2 2-2 2m-3-3-1 2"/></svg>',
+    geology:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 20 7-13 4 7 2-3 7 9H2z"/><path d="m7 11 2 2 2-1m4 3 2 2 2-1"/></svg>',
+    geophysics:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18m0-18a14 14 0 000 18M5.5 7h13m-13 10h13"/></svg>',
+    physics:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="9" ry="3.7"/><ellipse cx="12" cy="12" rx="9" ry="3.7" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.7" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1"/></svg>',
+    mathematics:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19 9 5l4 14 2-7h5"/><path d="M15 5h5"/></svg>',
+    statistics:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4m0 16h17"/><rect x="7" y="12" width="3" height="5" rx=".5"/><rect x="13" y="8" width="3" height="9" rx=".5"/><rect x="19" y="5" width="2" height="12" rx=".5"/></svg>',
+    chemistry:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-6 9a1.5 1.5 0 001.3 2.3h13.4A1.5 1.5 0 0020 19l-6-9V3"/><path d="M7 16h10m-8-3h6"/></svg>',
     search:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>',
     back:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>',
     close:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>',
@@ -450,12 +470,17 @@ function initCapabilities(){
 
 /* ===================== routing ===================== */
 var VALID_VIEWS = {home:1, browse:1, books:1, admin:1};
-function navigate(view, push){
+function navigate(view, push, department){
   if(!VALID_VIEWS[view]) view = "home";
   state.view = view;
   state.search = "";
   state.searching = false;
-  if(view === "browse"){ state.step = 1; state.dept=null; state.examType=null; state.year=null; }
+  if(view === "browse"){
+    state.dept = DEPARTMENTS.some(function(d){return d.code===department;}) ? department : null;
+    state.step = state.dept ? 2 : 1;
+    state.examType = null;
+    state.year = null;
+  }
   if(push !== false) location.hash = "#" + view;
   renderShell();
 }
@@ -647,7 +672,7 @@ function viewHome(){
       '<div class="section-head"><div><span class="eyebrow">Step 1</span><h2>Choose a department</h2><p>Pick a department to view its main and mid-semester past questions.</p></div></div>' +
       '<div class="dept-grid">' + DEPARTMENTS.map(function(d){
         var n = state.questions.filter(function(q){return q.department===d.code;}).length;
-        return '<button class="dept-card" data-dept="'+d.code+'"><span class="dept-mono">'+d.code+'</span><h3>'+esc(d.name)+'</h3><span class="count">'+(state.dataReady ? n+' uploaded' : '…')+'</span></button>';
+        return '<button class="dept-card" data-dept="'+d.code+'"><span class="dept-icon" aria-hidden="true">'+svgIcon(d.icon)+'</span><h3>'+esc(d.name)+'</h3><span class="count">'+(state.dataReady ? n+' uploaded' : '…')+'</span></button>';
       }).join("") + '</div>' +
     '</section>' +
 
@@ -663,9 +688,7 @@ function viewHome(){
 function bindHomeEvents(){
   $all('[data-dept]').forEach(function(btn){
     btn.addEventListener("click", function(){
-      state.dept = btn.getAttribute("data-dept");
-      state.step = 2;
-      navigate("browse");
+      navigate("browse", true, btn.getAttribute("data-dept"));
     });
   });
   var hs = $("#homeSearch"), hb = $("#homeSearchBtn");
@@ -686,7 +709,7 @@ function viewBrowse(){
     html += '<div class="section-head"><div><span class="eyebrow">Step 1 of 3</span><h2>Choose a department</h2></div></div>';
     html += '<div class="dept-grid">' + DEPARTMENTS.map(function(d){
       var n = state.questions.filter(function(q){return q.department===d.code;}).length;
-      return '<button class="dept-card" data-dept="'+d.code+'"><span class="dept-mono">'+d.code+'</span><h3>'+esc(d.name)+'</h3><span class="count">'+(state.dataReady ? n+' uploaded' : '…')+'</span></button>';
+      return '<button class="dept-card" data-dept="'+d.code+'"><span class="dept-icon" aria-hidden="true">'+svgIcon(d.icon)+'</span><h3>'+esc(d.name)+'</h3><span class="count">'+(state.dataReady ? n+' uploaded' : '…')+'</span></button>';
     }).join("") + '</div>';
   }
   else if(state.step === 2){
