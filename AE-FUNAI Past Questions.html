@@ -92,7 +92,7 @@ button{cursor:pointer}
 
 /* ---------- header ---------- */
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--green-900)}
-.site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--green-900);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+.site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--green-900);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
 .header-inner{display:flex;align-items:center;gap:clamp(12px,2vw,24px);padding-block:10px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;flex-shrink:0}
 .brand-badge{
@@ -123,15 +123,23 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .header-search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:rgba(255,255,255,.7)}
 .nav-toggle{display:none;background:none;border:0;color:#fff;padding:6px;border-radius:8px}
 .nav-toggle svg{width:24px;height:24px;stroke:currentColor}
+.sidebar-head{display:none}
+.nav-backdrop{position:fixed;inset:0;z-index:40;width:100%;height:100%;padding:0;border:0;background:rgba(0,0,0,.52)}
 
 @media (max-width:980px){
   .header-inner{position:relative}
-  .header-tools{position:absolute;top:calc(100% + 8px);left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));display:none;align-items:stretch;flex-direction:column;gap:12px;margin:0;padding:12px;background:var(--green-900);border:1px solid rgba(255,255,255,.14);border-radius:var(--radius-m);box-shadow:var(--shadow)}
-  .header-tools.open{display:flex}
+  .header-tools{position:fixed;top:0;bottom:0;left:0;z-index:52;width:min(340px,calc(100vw - 56px));height:100vh;height:100dvh;display:flex;align-items:stretch;flex-direction:column;gap:18px;margin:0;padding:max(20px,env(safe-area-inset-top,0px)) 20px max(20px,env(safe-area-inset-bottom,0px));overflow-y:auto;background:var(--green-900);border-right:1px solid rgba(255,255,255,.14);border-radius:0 var(--radius-m) var(--radius-m) 0;box-shadow:var(--shadow);transform:translateX(-105%);visibility:hidden;transition:transform .24s ease,visibility 0s linear .24s}
+  .header-tools.open{transform:translateX(0);visibility:visible;transition:transform .24s ease,visibility 0s}
+  .sidebar-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .sidebar-brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
+  .sidebar-brand .brand-badge{width:40px;height:40px}
+  .sidebar-brand .brand-text small{display:block}
+  .sidebar-close{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:38px;height:38px;padding:7px;border:0;border-radius:50%;background:rgba(255,255,255,.1);color:#fff}
+  .sidebar-close svg{width:22px;height:22px;stroke:currentColor}
   .main-nav{flex-direction:column;gap:2px}
-  .main-nav button{text-align:left}
+  .main-nav button{text-align:left;padding:11px 13px}
   .header-search{width:100%;max-width:none}
-  .nav-toggle{display:inline-flex}
+  .nav-toggle{display:inline-flex;position:relative;z-index:53;margin-left:auto}
   .brand-text small{display:none}
 }
 
@@ -465,6 +473,12 @@ function renderShell(){
         (LOGO_URL ? '<img src="'+esc(LOGO_URL)+'" alt="AE-FUNAI logo">' : '') +
       '</span><span class="brand-text"><strong>AE-FUNAI</strong><small>Physical Science Past Questions</small></span></a>' +
       '<div class="header-tools" id="headerTools">' +
+        '<div class="sidebar-head">' +
+          '<a class="sidebar-brand" href="#home" data-nav="home"><span class="brand-badge">' +
+            (LOGO_URL ? '<img src="'+esc(LOGO_URL)+'" alt="AE-FUNAI logo">' : '') +
+          '</span><span class="brand-text"><strong>AE-FUNAI</strong><small>Physical Science Past Questions</small></span></a>' +
+          '<button class="sidebar-close" id="sidebarClose" aria-label="Close menu">'+svgIcon("close")+'</button>' +
+        '</div>' +
         '<nav class="main-nav" id="mainNav" aria-label="Main navigation">' +
           navBtn("home","Home") + navBtn("browse","Browse") + navBtn("books","Academic Books") + navBtn("admin","Admin") +
         '</nav>' +
@@ -474,6 +488,7 @@ function renderShell(){
       '</div>' +
       '<button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-controls="headerTools" aria-expanded="false">'+svgIcon("menu")+'</button>' +
     '</div></header>' +
+    '<button class="nav-backdrop" id="navBackdrop" aria-label="Close menu" hidden></button>' +
     '<main id="view"></main>' +
     '<footer class="site-footer"><div class="wrap footer-inner">' +
       '<div class="footer-top">' +
@@ -504,20 +519,19 @@ function bindShellEvents(){
   $all("[data-nav]").forEach(function(btn){
     btn.addEventListener("click", function(e){
       e.preventDefault();
-      $("#mainNav").classList.remove("open");
-      $("#headerTools").classList.remove("open");
-      $("#navToggle").setAttribute("aria-expanded","false");
+      closeMobileMenu();
       navigate(btn.getAttribute("data-nav"));
     });
   });
   var navToggle = $("#navToggle");
   if(navToggle){
     navToggle.addEventListener("click", function(){
-      var isOpen = $("#headerTools").classList.toggle("open");
-      navToggle.setAttribute("aria-expanded",String(isOpen));
-      navToggle.setAttribute("aria-label",isOpen ? "Close menu" : "Open menu");
+      if($("#headerTools").classList.contains("open")) closeMobileMenu();
+      else openMobileMenu();
     });
   }
+  $("#sidebarClose").addEventListener("click", closeMobileMenu);
+  $("#navBackdrop").addEventListener("click", closeMobileMenu);
   var hs = $("#headerSearch");
   if(hs){
     hs.addEventListener("input", debounce(function(){
@@ -532,8 +546,25 @@ function bindShellEvents(){
   $("#previewClose").addEventListener("click", closePreview);
   $("#previewModal").addEventListener("click", function(e){ if(e.target.id === "previewModal") closePreview(); });
   document.addEventListener("keydown", function(e){
-    if(e.key === "Escape" && !$("#previewModal").hasAttribute("hidden")) closePreview();
+    if(e.key === "Escape"){
+      if($("#headerTools").classList.contains("open")) closeMobileMenu();
+      if(!$("#previewModal").hasAttribute("hidden")) closePreview();
+    }
   });
+}
+
+function openMobileMenu(){
+  $("#headerTools").classList.add("open");
+  $("#navBackdrop").hidden = false;
+  $("#navToggle").setAttribute("aria-expanded","true");
+  $("#navToggle").setAttribute("aria-label","Close menu");
+}
+
+function closeMobileMenu(){
+  $("#headerTools").classList.remove("open");
+  $("#navBackdrop").hidden = true;
+  $("#navToggle").setAttribute("aria-expanded","false");
+  $("#navToggle").setAttribute("aria-label","Open menu");
 }
 
 function debounce(fn, ms){
